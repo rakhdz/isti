@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام إدارة المساعدات | جمعية رعاية الأيتام</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap');
+
+        :root {
+            --primary: #1de9b6; 
+            --dark-bg: #121212; 
+            --card-bg: #1e1e1e; 
+            --input-bg: #2d2d2d; 
+            --text-main: #ffffff;
+            --text-secondary: #b0b0b0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--dark-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 10px;
+            color: var(--text-main);
+        }
+
+        .card {
+            background: var(--card-bg);
+            width: 100%;
+            max-width: 450px;
+            border-radius: 28px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .card-header {
+            background: linear-gradient(145deg, #1a1a1a, #252525);
+            padding: 25px 20px;
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .card-header i {
+            font-size: 35px;
+            color: var(--primary);
+            margin-bottom: 12px;
+        }
+
+        .card-header h2 {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 700;
+            line-height: 1.6;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .input-wrapper {
+            margin-bottom: 18px;
+        }
+
+        .input-wrapper label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+        }
+
+        .input-icon {
+            position: relative;
+        }
+
+        .input-icon i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--primary);
+        }
+
+        .input-icon input {
+            width: 100%;
+            padding: 14px 45px 14px 15px;
+            background: var(--input-bg);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 15px;
+            font-size: 1rem;
+            color: white;
+            font-family: 'Cairo', sans-serif;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        .input-icon input:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .serial-container {
+            background: rgba(29, 233, 182, 0.05);
+            border: 1px dashed rgba(29, 233, 182, 0.3);
+            border-radius: 15px;
+            padding: 12px 15px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .serial-value {
+            font-family: 'monospace';
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            letter-spacing: 4px;
+        }
+
+        .copy-btn {
+            background: var(--primary);
+            color: #000;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-send {
+            width: 100%;
+            background: var(--primary);
+            color: #000;
+            border: none;
+            padding: 18px;
+            border-radius: 18px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.3s;
+        }
+
+        .btn-send:hover { background: #14cba1; }
+
+        .footer-info {
+            text-align: center;
+            color: #555;
+            font-size: 0.75rem;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <div class="card-header">
+        <i class="fas fa-hand-holding-heart"></i>
+        <h2>يرجى منكم الحضور للمكتب لاستلام المساعدة<br>جمعية رعاية الأيتام الخيرية</h2>
+    </div>
+
+    <div class="card-body">
+        <div class="input-wrapper">
+            <label>اسم ولقب المستفيد</label>
+            <div class="input-icon">
+                <i class="fas fa-user"></i>
+                <input type="text" id="userName" placeholder="أدخل الاسم">
+            </div>
+        </div>
+
+        <div class="input-wrapper">
+            <label>تاريخ الاستفادة</label>
+            <div class="input-icon">
+                <i class="fas fa-calendar-alt"></i>
+                <input type="date" id="benefitDate">
+            </div>
+        </div>
+
+        <div class="input-wrapper">
+            <label>ساعة الحضور (التوقيت)</label>
+            <div class="input-icon">
+                <i class="fas fa-clock"></i>
+                <input type="time" id="benefitTime">
+            </div>
+        </div>
+
+        <div class="input-wrapper">
+            <label>الرقم التسلسلي</label>
+            <div class="serial-container">
+                <span class="serial-value" id="serialNumber">000000</span>
+                <button class="copy-btn" onclick="copySerial()">نسخ</button>
+            </div>
+        </div>
+
+        <button class="btn-send" onclick="sendSMS()">
+            <i class="fas fa-paper-plane"></i> إرسال عبر SMS
+        </button>
+
+        <div class="footer-info">نظام توزيع المساعدات الذكي</div>
+    </div>
+</div>
+
+<script>
+    function generateSerial() {
+        const randomNum = Math.floor(100000 + Math.random() * 900000);
+        document.getElementById('serialNumber').innerText = randomNum;
+    }
+
+    function copySerial() {
+        const serialText = document.getElementById('serialNumber').innerText;
+        navigator.clipboard.writeText(serialText).then(() => {
+            alert("تم نسخ الكود: " + serialText);
+        });
+    }
+
+    function sendSMS() {
+        const name = document.getElementById('userName').value;
+        const date = document.getElementById('benefitDate').value;
+        const time = document.getElementById('benefitTime').value;
+        const serial = document.getElementById('serialNumber').innerText;
+        const header = "يرجى منكم الحضور للمكتب لاستلام المساعدة - جمعية رعاية الأيتام الخيرية -";
+
+        if(!name || !date || !time) {
+            alert("يرجى تحديد الاسم والتاريخ والوقت");
+            return;
+        }
+
+        const fullMsg = `${header}\n\nالمستفيد: ${name}\nالتاريخ: ${date}\nالتوقيت: ${time}\nكود التحقق: ${serial}`;
+        
+        window.location.href = `sms:?body=${encodeURIComponent(fullMsg)}`;
+    }
+
+    window.onload = generateSerial;
+</script>
+
+</body>
+</html>
